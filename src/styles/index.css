@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "FuturaCond";
+  src: url("/fonts/futura-cond-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FuturaCond";
+  src: url("/fonts/futura-cond-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FuturaCond";
+  src: url("/fonts/futura-cond-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "InterTight";
+  src: url("/fonts/inter-tight.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Handwriting";
+  src: url("/fonts/handwriting.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading: "FuturaCond", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-body: "InterTight", system-ui, sans-serif;
+  --font-script: "Handwriting", cursive, serif;
+
+  --cafe-tangerine: #ff7a3d;
+  --cafe-espresso: #231109;
+  --cafe-cream: #fff6e8;
+  --cafe-matcha: #7ac73e;
+  --cafe-yuzu: #ffb61d;
+
+  --sb-track: #231109;
+  --sb-thumb: #ff7a3d;
+
+  --curve-depth: 10.336vw;
+  --section-curve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1456 150.5' preserveAspectRatio='none'%3E%3Cpath d='M1456 0C801.9 272 212.833 113.333 0 0Z' fill='%23000'/%3E%3C/svg%3E");
+  --section-bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1456 150.5' preserveAspectRatio='none'%3E%3Cpath d='M0 0C212.833 113.333 801.9 272 1456 0L1456 150.5L0 150.5Z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: var(--sb-thumb) var(--sb-track);
+  scrollbar-width: thin;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--cafe-espresso);
+  color: var(--cafe-cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Crinkled paper grain texture overlay matching SweetTape's signature tactile surface */
+.crinkle-surface {
+  position: relative;
+}
+
+.crinkle-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    radial-gradient(ellipse at 78% 18%, rgba(0, 0, 0, 0.35) 0%, transparent 42%),
+    radial-gradient(ellipse at 45% 75%, rgba(255, 255, 255, 0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 82% 82%, rgba(0, 0, 0, 0.3) 0%, transparent 40%),
+    radial-gradient(ellipse at 12% 68%, rgba(255, 255, 255, 0.32) 0%, transparent 38%);
+  filter: contrast(125%);
+}
+
+/* Subtle SVG fractal paper crease texture */
+.paper-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='3.5'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 460px 460px;
+}
+
+/* SweetTape Curve Masks */
+.curve-hill-top {
+  mask-image: var(--section-bite);
+  -webkit-mask-image: var(--section-bite);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.curve-hill-bottom {
+  mask-image: var(--section-curve);
+  -webkit-mask-image: var(--section-curve);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 6px rgba(15, 7, 3, 0.28));
+}
+
+/* Vertical dotted rule */
+.dotted-v {
+  width: 2px;
+  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
+  background-size: 2px 5px;
+  background-repeat: repeat-y;
+}
+
+.dotted-h {
+  height: 2px;
+  background-image: radial-gradient(currentColor 1.4px, transparent 1.4px);
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Pull-Me menu tab notched bottom */
+.pull-tab-notch {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 84%, 50% 100%, 25% 84%, 0 100%);
+}
+
+/* Tilted stacked letter styling matching SweetTape's playfully kerned condensed headlines */
+.tilted-char {
+  display: inline-block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilted-char:nth-child(odd) {
+  transform: rotate(-3.2deg) translateY(0.02em);
+}
+.tilted-char:nth-child(even) {
+  transform: rotate(2.8deg) translateY(-0.02em);
+}
+.tilted-char:nth-child(3n) {
+  transform: rotate(-1.6deg) translateY(0.03em);
+}
+
+/* Washi / Masking tape strip realistic shading */
+.tape-strip {
+  position: relative;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tape-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0.25) 0%, transparent 45%, rgba(0, 0, 0, 0.12) 100%);
+  pointer-events: none;
+}
+.tape-strip-kraft {
+  background: linear-gradient(90deg, rgba(217, 169, 118, 0.92), rgba(204, 151, 96, 0.88));
+}
+.tape-strip-cream {
+  background: linear-gradient(90deg, rgba(239, 224, 178, 0.9), rgba(226, 206, 150, 0.86));
+}
+.tape-strip-charcoal {
+  background: linear-gradient(90deg, rgba(46, 48, 62, 0.92), rgba(30, 31, 44, 0.88));
+}
+.tape-strip-pink {
+  background: linear-gradient(90deg, rgba(255, 210, 224, 0.92), rgba(247, 180, 203, 0.86));
+}
+
+/* Paint wipe circle animation for menu slider transition */
+@keyframes arcSweep {
+  0% {
+    clip-path: circle(0% at 86% 62%);
+  }
+  100% {
+    clip-path: circle(155% at 86% 62%);
+  }
+}
+
+.animate-arc-sweep {
+  animation: arcSweep 0.68s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: slowSpin 18s linear infinite;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 22s linear infinite;
+}
